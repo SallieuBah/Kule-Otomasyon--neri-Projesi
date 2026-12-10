@@ -1,6 +1,7 @@
 import { DEFAULTS, validateTower, type ControlMode } from '../calc';
 import { newTower } from '../store';
 import { Card, Field, TextField, Btn, Alert } from '../ui/kit';
+import { IconPlus, IconTrash, IconFan } from '../ui/icons';
 import type { Project } from '../types';
 
 type T = Project['towers'][number];
@@ -15,12 +16,12 @@ export default function Step3Towers({ p, set }: { p: Project; set: (f: (p: Proje
         return (
           <Card key={t.id} className="space-y-4">
             <div className="flex justify-between items-center">
-              <h2 className="text-lg font-semibold">3. Kule ve fan ölçümleri — {t.name || `Kule ${i + 1}`}</h2>
-              {p.towers.length > 1 && <Btn kind="danger" onClick={() => set(x => ({ ...x, towers: x.towers.filter(y => y.id !== t.id) }))}>Kuleyi sil</Btn>}
+              <h3 className="flex items-center gap-2 text-base font-semibold"><span className="grid place-items-center w-8 h-8 rounded-lg bg-brand-50 text-brand-600"><IconFan className="w-4 h-4" /></span>{t.name || `Kule ${i + 1}`}</h3>
+              {p.towers.length > 1 && <Btn kind="danger" icon={<IconTrash className="w-4 h-4" />} onClick={() => { if (confirm(`${t.name} silinsin mi?`)) set(x => ({ ...x, towers: x.towers.filter(y => y.id !== t.id) })); }}>Sil</Btn>}
             </div>
             <div className="grid md:grid-cols-3 gap-4">
               <TextField label="Kule adı" value={t.name} onChange={v => upd(t.id, { name: v })} />
-              <Field label="Ölçülen fan gücü" unit="kW" tip="Fan tam devirde çalışırken enerji analizörü ile ölçülen aktif güç." range="1–75 kW"
+              <Field label="Ölçülen fan gücü" required unit="kW" tip="Fan tam devirde çalışırken enerji analizörü ile ölçülen aktif güç." range="1–75 kW"
                 value={t.pMeasured || undefined} onChange={v => upd(t.id, { pMeasured: v ?? 0 })} error={!(t.pMeasured > 0)} />
               <Field label="Motor etiket gücü" unit="kW" tip="Motor plakasındaki nominal güç. Ölçülen gücün kontrolü için." range="ölçülen gücün 1,0–1,4 katı"
                 value={t.pNameplate} onChange={v => upd(t.id, { pNameplate: v })} />
@@ -33,13 +34,14 @@ export default function Step3Towers({ p, set }: { p: Project; set: (f: (p: Proje
             </div>
 
             <div>
-              <span className="text-sm font-medium text-slate-700">Mevcut kontrol şekli <span className="text-red-600">*</span></span>
+              <span className="text-sm font-medium text-slate-700">Fan şu an nasıl çalışıyor?<span className="text-rose-500 ml-0.5">*</span></span>
               <div className="mt-2 grid md:grid-cols-2 gap-3">
                 {([['continuous', 'Sürekli tam devir', 'Fan, hava koşulundan bağımsız sürekli tam hızda çalışıyor.'],
                    ['thermostat', 'Termostatlı aç-kapa', 'Fan, su sıcaklığına göre devreye girip çıkıyor.']] as [ControlMode, string, string][]).map(([v, l, d]) => (
                   <button key={v} type="button" onClick={() => upd(t.id, { control: v, controlChosen: true })}
-                    className={`text-left border-2 rounded-lg p-3 ${t.controlChosen && t.control === v ? 'border-sky-600 bg-sky-50' : 'border-slate-200 hover:border-slate-400'}`}>
-                    <div className="font-medium">{l}</div><div className="text-xs text-slate-600">{d}</div>
+                    className={`relative text-left rounded-xl p-4 transition ring-2 ${t.controlChosen && t.control === v ? 'ring-brand-500 bg-brand-50' : 'ring-slate-200 hover:ring-slate-300 bg-white'}`}>
+                    <span className={`absolute top-4 right-4 w-5 h-5 rounded-full ring-2 ${t.controlChosen && t.control === v ? 'ring-brand-600 bg-brand-600 shadow-[inset_0_0_0_3px_white]' : 'ring-slate-300'}`} />
+                    <div className="font-semibold pr-8">{l}</div><div className="text-sm text-slate-500 mt-0.5">{d}</div>
                   </button>
                 ))}
               </div>
@@ -48,8 +50,8 @@ export default function Step3Towers({ p, set }: { p: Project; set: (f: (p: Proje
                 Termostatlı aç-kapa mevcut durumda da fan serin havalarda kısmen durduğu için, VFD'nin getireceği tasarruf sürekli çalışmaya göre daha düşük hesaplanır.</Alert></div>}
             </div>
 
-            <details className="border rounded-lg p-3">
-              <summary className="cursor-pointer text-sm font-medium">Hesap varsayımları (ileri düzey) — sarı etiketliler varsayılan değerdir</summary>
+            <details className="rounded-xl bg-slate-50 ring-1 ring-slate-200 p-4 group/d">
+              <summary className="cursor-pointer text-sm font-medium text-slate-700 select-none">Hesap varsayımları <span className="text-slate-400 font-normal">— emin değilseniz değiştirmeyin; varsayılanlar referans etütle doğrulanmıştır</span></summary>
               <div className="grid md:grid-cols-3 gap-4 mt-3">
                 <Field label="Tasarım yaklaşması" unit="K" assumed={isDef('aDesign')} tip="Tasarım koşulunda soğuk su – yaş termometre farkı." range="3–6 K"
                   value={t.aDesign} onChange={v => upd(t.id, { aDesign: v ?? DEFAULTS.aDesign })} />
@@ -69,7 +71,9 @@ export default function Step3Towers({ p, set }: { p: Project; set: (f: (p: Proje
           </Card>
         );
       })}
-      <Btn kind="ghost" onClick={() => set(x => ({ ...x, towers: [...x.towers, newTower(x.towers.length + 1)] }))}>+ Kule ekle</Btn>
+      <button onClick={() => set(x => ({ ...x, towers: [...x.towers, newTower(x.towers.length + 1)] }))}
+        className="w-full flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 py-5 text-slate-500 hover:border-brand-400 hover:text-brand-700 hover:bg-brand-50/40 transition font-medium">
+        <IconPlus className="w-5 h-5" /> Başka bir kule ekle</button>
     </div>
   );
 }

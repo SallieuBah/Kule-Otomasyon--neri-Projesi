@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { searchPlace, type Place } from '../climate';
-import { Card, TextField, Field, Btn, Alert } from '../ui/kit';
+import { Card, TextField, Field, Btn, Alert, SectionTitle } from '../ui/kit';
+import { IconSearch, IconMap } from '../ui/icons';
 import type { Project } from '../types';
 
 export default function Step1Site({ p, set }: { p: Project; set: (f: (p: Project) => Project) => void }) {
@@ -17,26 +18,32 @@ export default function Step1Site({ p, set }: { p: Project; set: (f: (p: Project
   };
 
   return (
-    <Card className="space-y-5">
-      <h2 className="text-lg font-semibold">1. Tesis ve konum</h2>
+    <>
+    <Card>
+      <SectionTitle sub="Raporun başlığında ve dosya adlarında kullanılır.">Tesis bilgileri</SectionTitle>
       <div className="grid md:grid-cols-2 gap-4">
-        <TextField label="Tesis adı" value={p.site.name} onChange={v => site({ name: v })} placeholder="ör. Tristone Çerkezköy" />
+        <TextField label="Tesis adı" required value={p.site.name} onChange={v => site({ name: v })} placeholder="ör. Tristone Çerkezköy" />
         <TextField label="Etüt tarihi" type="date" value={p.site.date} onChange={v => site({ date: v })} />
       </div>
+    </Card>
+    <Card className="space-y-5">
+      <SectionTitle sub="İklim verisi bu koordinat için çekilecek. İl/ilçe adını yazıp aratın veya koordinatı elle girin.">Konum</SectionTitle>
       <div>
-        <span className="text-sm font-medium text-slate-700">İl / ilçe ara</span>
-        <div className="flex gap-2 mt-1">
-          <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => e.key === 'Enter' && search()}
-            placeholder="ör. Çerkezköy" className="flex-1 rounded-md border border-slate-300 px-3 py-2" />
-          <Btn onClick={search} disabled={busy || q.length < 2}>{busy ? 'Aranıyor…' : 'Ara'}</Btn>
+        <div className="flex gap-2">
+          <div className="flex-1 flex items-center rounded-lg border border-slate-300 bg-white focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-100 transition">
+            <IconSearch className="w-5 h-5 ml-3 text-slate-400" />
+            <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => e.key === 'Enter' && search()}
+              placeholder="İl veya ilçe adı, ör. Çerkezköy" className="flex-1 px-3 py-2.5 text-[15px] bg-transparent outline-none placeholder:text-slate-300" />
+          </div>
+          <Btn size="lg" onClick={search} disabled={busy || q.length < 2}>{busy ? 'Aranıyor…' : 'Ara'}</Btn>
         </div>
         {res.length > 0 && (
-          <ul className="mt-2 border rounded-md divide-y">
+          <ul className="mt-2 rounded-xl ring-1 ring-slate-200 divide-y divide-slate-100 overflow-hidden shadow-sm fade-up">
             {res.map((r, i) => (
-              <li key={i}><button className="w-full text-left px-3 py-2 hover:bg-sky-50 text-sm" onClick={() => {
+              <li key={i}><button className="w-full flex items-center gap-2 text-left px-4 py-2.5 hover:bg-brand-50 text-sm" onClick={() => {
                 site({ place: [r.name, r.admin2, r.admin1].filter(Boolean).join(', '), lat: +r.latitude.toFixed(4), lon: +r.longitude.toFixed(4) });
                 setQ(r.name); setRes([]);
-              }}>{r.name} <span className="text-slate-500">{[r.admin2, r.admin1].filter(Boolean).join(', ')}</span></button></li>
+              }}><IconMap className="w-4 h-4 text-brand-500" /><b className="font-medium">{r.name}</b> <span className="text-slate-500">{[r.admin2, r.admin1].filter(Boolean).join(', ')}</span></button></li>
             ))}
           </ul>
         )}
@@ -52,5 +59,6 @@ export default function Step1Site({ p, set }: { p: Project; set: (f: (p: Project
       {p.site.lat != null && (p.site.lat < 35 || p.site.lat > 43 || (p.site.lon ?? 0) < 25 || (p.site.lon ?? 0) > 45) &&
         <Alert level="warn">Koordinat Türkiye dışında görünüyor — enlem ve boylamın yer değiştirmediğini kontrol edin.</Alert>}
     </Card>
+    </>
   );
 }

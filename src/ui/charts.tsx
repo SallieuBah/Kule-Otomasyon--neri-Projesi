@@ -37,4 +37,4 @@ export function Bars({ series, title, unit, id }: {
 }
 
 export const BinHistogram = ({ hours }: { hours: number[] }) =>
-  <Bars id="chart-hist" title="Yaş termometre bin saatleri (yıllık, 8760 bazlı)" unit="saat" series={[{ name: 'Saat', color: '#0284c7', values: hours }]} />;
+  <Bars id="chart-hist" title="Yaş termometre bin saatleri (yıllık, 8760 bazlı)" unit="saat" series={[{ name: 'Saat', color: '#0e7490', values: hours }]} />;

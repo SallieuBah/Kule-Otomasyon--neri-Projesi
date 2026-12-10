@@ -3,7 +3,7 @@ import { computeProject } from '../results';
 import { Card, Alert, fmt, SectionTitle, Btn } from '../ui/kit';
 import { Bars, BinHistogram } from '../ui/charts';
 import { svgToPng } from '../export/png';
-import { copyReport, downloadDoc, buildReportHtml, mvParagraph } from '../export/report';
+import { copyReport, buildReportHtml, mvParagraph } from '../export/report';
 import { IconBolt, IconCoin, IconClock, IconLeaf, IconDownload, IconCopy, IconImage, IconArrowR, IconAlert } from '../ui/icons';
 import type { Project } from '../types';
 
@@ -83,7 +83,7 @@ export default function Step5Results({ p, missing, goTo }: { p: Project; missing
           {[
             { i: IconDownload, t: 'Excel', d: 'Formüllü hesap tablosu', f: async () => (await import('../export/xlsx')).downloadXlsx(p), m: 'Excel dosyası indirildi.', main: true },
             { i: IconCopy, t: 'Rapor metnini kopyala', d: "Word'e Ctrl+V ile yapıştırın", f: () => copyReport(p), m: "Rapor metni panoya kopyalandı — Word'de Ctrl+V ile yapıştırın.", main: true },
-            { i: IconDownload, t: 'Word dosyası', d: 'Rapor metni + tablolar (.doc)', f: () => downloadDoc(p), m: 'Word dosyası indirildi.' },
+            { i: IconDownload, t: 'Word dosyası', d: 'Rapor metni + tablolar (.docx)', f: async () => (await import('../export/docx')).downloadDocx(p), m: 'Word dosyası indirildi.' },
             { i: IconImage, t: 'Grafikler (PNG)', d: 'Tüm grafikleri indir', f: async () => { await svgToPng('chart-hist', `${safe}_bin_saatleri.png`); for (const { t } of R.towers) await svgToPng(`chart-energy-${t.id}`, `${safe}_${t.name}_enerji.png`); }, m: 'Grafikler indirildi.' },
           ].map(x => (
             <button key={x.t} onClick={() => run(x.f, x.m)}

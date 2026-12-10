@@ -15,3 +15,10 @@ Vercel / GitHub Pages için build komutu `npm run build`, çıktı klasörü `di
 - `src/steps/` — 5 adımlı sihirbaz ekranları
 - `src/export/` — Excel (formüllü), Word rapor metni, PNG, M&V paragrafı
 - Veriler tarayıcıda (localStorage) saklanır; .json olarak dışa/içe aktarılabilir.
+
+## Bilgisayara uygulama olarak yükleme (PWA)
+Site açıkken üst çubuktaki **“Uygulamayı yükle”** düğmesine basın (Chrome / Edge).
+Düğme tek tıkla kurulum sunmazsa: Chrome/Edge adres çubuğundaki “Yükle” simgesi,
+Safari (Mac) Dosya → Dock'a Ekle. Yüklenen uygulama ayrı pencerede açılır, internet
+olmadan da çalışır (iklim verisi indirme ve konum arama hariç). Yeni sürümler
+yayınlandığında uygulama bir sonraki açılışta kendini günceller.

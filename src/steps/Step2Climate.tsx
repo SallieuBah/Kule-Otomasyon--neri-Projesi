@@ -39,6 +39,7 @@ export default function Step2Climate({ p, set }: { p: Project; set: (f: (p: Proj
           <div className="flex items-center gap-3"><span className="grid place-items-center w-10 h-10 rounded-xl bg-white text-brand-600 ring-1 ring-brand-200"><IconCloud /></span>
             <div><h3 className="font-semibold">Otomatik indir</h3><p className="text-xs text-slate-500">Open-Meteo · ERA5 reanaliz, saatlik</p></div></div>
           {!hasLoc && <Alert level="warn">Önce 1. adımda konum seçin.</Alert>}
+          {!navigator.onLine && <Alert level="warn">Çevrimdışısınız — otomatik indirme için internet gerekir. MGM dosyası yükleyebilirsiniz.</Alert>}
           <div className="flex flex-wrap items-center gap-4 text-sm">
             <label className="flex items-center gap-2">Yıl
               <select value={year} onChange={e => setYear(+e.target.value)} className="border border-slate-300 rounded-lg px-3 py-2 bg-white">

@@ -9,6 +9,7 @@ import { computeProject } from './results';
 import { Btn, fmt } from './ui/kit';
 import { IconMap, IconCloud, IconFan, IconCoin, IconChart, IconCheck, IconArrowL, IconArrowR, IconSave, IconFolder, IconPlus, IconUpload, IconTrash, IconBolt } from './ui/icons';
 import type { Project } from './types';
+import { InstallButton, OnlineBadge } from './ui/InstallButton';
 
 const STEPS = [
   { title: 'Tesis & Konum', desc: 'Etüt yapılan tesisi ve konumunu tanımlayın.', icon: IconMap },
@@ -146,6 +147,8 @@ const TopBar = ({ children }: { children?: ReactNode }) => (
         <div className="font-semibold">Kule Fan Otomasyonu</div>
         <div className="text-[11px] text-brand-200">VAT Enerji · VFD tasarruf hesaplayıcı</div>
       </div>
+      <OnlineBadge />
+      <InstallButton />
       <div className="flex items-center gap-2 [&_button]:!bg-white/10 [&_button]:!text-white [&_button]:!ring-white/20 [&_button:hover]:!bg-white/20">{children}</div>
     </div>
   </header>

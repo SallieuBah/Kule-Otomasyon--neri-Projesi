@@ -13,8 +13,7 @@ export interface Project {
   climate: ClimateData | null;
   towers: (TowerInput & { id: string; controlChosen: boolean })[];
   econ: {
-    price: number; items: InvestmentItem[]; discountRate: number; lifeYears: number;
-    priceEscalation: number; emissionFactor: number;
+    price: number; items: InvestmentItem[]; emissionFactor: number;
   };
   updatedAt: string;
 }

@@ -11,8 +11,7 @@ export function computeProject(p: Project) {
   const eVfd = towers.reduce((a, x) => a + x.r.eVfd, 0);
   const saving = eCurrent - eVfd;
   const investment = p.econ.items.reduce((a, b) => a + (b.amount || 0), 0);
-  const fin = { savingKwh: saving, price: p.econ.price, investment, discountRate: p.econ.discountRate,
-    lifeYears: p.econ.lifeYears, priceEscalation: p.econ.priceEscalation, emissionFactor: p.econ.emissionFactor };
+  const fin = { savingKwh: saving, price: p.econ.price, investment, emissionFactor: p.econ.emissionFactor };
   return { towers, eCurrent, eVfd, saving, savingPct: eCurrent ? saving / eCurrent : 0, investment,
     finance: calcFinance(fin), sens: sensitivity(fin) };
 }

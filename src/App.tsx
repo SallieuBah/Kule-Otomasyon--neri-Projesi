@@ -7,7 +7,7 @@ import Step5Results from './steps/Step5Results';
 import { newProject, loadAll, saveProject, deleteProject, exportJson, importJson } from './store';
 import { computeProject } from './results';
 import { Btn, fmt } from './ui/kit';
-import { IconMap, IconCloud, IconFan, IconCoin, IconChart, IconCheck, IconArrowL, IconArrowR, IconSave, IconFolder, IconPlus, IconUpload, IconTrash, IconBolt } from './ui/icons';
+import { IconMap, IconCloud, IconFan, IconCoin, IconChart, IconCheck, IconArrowL, IconArrowR, IconSave, IconFolder, IconPlus, IconUpload, IconTrash, IconBolt, IconDownload } from './ui/icons';
 import type { Project } from './types';
 import { InstallButton, OnlineBadge } from './ui/InstallButton';
 
@@ -166,6 +166,7 @@ function Home({ list, open, refresh }: { list: Project[]; open: (p: Project) => 
           <div className="mt-6 flex flex-wrap gap-3">
             <Btn size="lg" kind="soft" icon={<IconPlus className="w-5 h-5" />} onClick={() => open(newProject())}>Yeni etüt başlat</Btn>
             <button onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-[15px] font-medium ring-1 ring-white/30 hover:bg-white/10 transition"><IconUpload className="w-5 h-5" /> Dosyadan aç (.json)</button>
+            <button onClick={async () => (await import('./export/xlsx')).downloadTemplate()} className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-[15px] font-medium ring-1 ring-white/30 hover:bg-white/10 transition"><IconDownload className="w-5 h-5" /> Excel hesap şablonu</button>
             <input ref={fileRef} type="file" accept=".json" hidden onChange={async e => {
               const f = e.target.files?.[0]; if (!f) return;
               try { open(await importJson(f)); } catch (er) { alert((er as Error).message); }

@@ -15,7 +15,7 @@ export function newProject(): Project {
     climate: null,
     towers: [newTower()],
     econ: {
-      price: 0, discountRate: 0.10, lifeYears: 10, priceEscalation: 0.0, emissionFactor: 0.442,
+      price: 0, emissionFactor: 0.442,
       items: [
         { id: uid(), name: 'VFD (sürücü)', amount: 0 },
         { id: uid(), name: 'Sıcaklık sensörü', amount: 0 },

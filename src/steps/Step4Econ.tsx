@@ -16,14 +16,8 @@ export default function Step4Econ({ p, set }: { p: Project; set: (f: (p: Project
       </div>
     </Card>
     <Card>
-      <SectionTitle sub="Varsayılanlarla bırakılabilir; NBD ve CO₂ hesabında kullanılır.">Finansal varsayımlar</SectionTitle>
-      <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
-        <Field label="İskonto oranı" unit="%" percent assumed={e.discountRate === 0.1} tip="NBD hesabında kullanılan yıllık reel iskonto oranı." range="%8–15"
-          value={e.discountRate} onChange={v => upd({ discountRate: v ?? 0 })} />
-        <Field label="Ekonomik ömür" unit="yıl" assumed={e.lifeYears === 10} tip="VFD ve otomasyon sisteminin ekonomik ömrü." range="10–15 yıl"
-          value={e.lifeYears} onChange={v => upd({ lifeYears: Math.max(1, Math.round(v ?? 10)) })} />
-        <Field label="Yıllık elektrik fiyat artışı" unit="%" percent assumed={e.priceEscalation === 0} tip="Reel fiyat artışı. 0 = sabit fiyat (muhafazakâr)." range="%0–10"
-          value={e.priceEscalation} onChange={v => upd({ priceEscalation: v ?? 0 })} />
+      <SectionTitle sub="Varsayılanla bırakılabilir; CO₂ azaltımı hesabında kullanılır.">Emisyon</SectionTitle>
+      <div className="grid md:grid-cols-3 gap-4">
         <Field label="Emisyon faktörü" unit="tCO₂/MWh" assumed={e.emissionFactor === 0.442} tip="Şebeke elektriği emisyon faktörü (ETKB güncel değerini kontrol edin)." range="0,40–0,50"
           value={e.emissionFactor} onChange={v => upd({ emissionFactor: v ?? 0 })} />
       </div>

@@ -66,11 +66,10 @@ export default function Step5Results({ p, missing, goTo }: { p: Project; missing
           <Stat icon={<IconLeaf className="w-4 h-4" />} l="CO₂ azaltımı" v={fmt(F.co2, 1)} u="ton/yıl" />
         </div>
       </section>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-3 gap-3">
         <Mini l="Mevcut tüketim" v={fmt(R.eCurrent)} u="kWh/yıl" />
         <Mini l="VFD'li tüketim" v={fmt(R.eVfd)} u="kWh/yıl" />
         <Mini l="Toplam yatırım" v={fmt(R.investment)} u="TL" />
-        <Mini l={`NBD (${p.econ.lifeYears} yıl)`} v={fmt(F.npv)} u="TL" />
       </div>
 
       {R.towers.flatMap(x => x.warns.map((w, i) => <Alert key={x.t.id + i} level={w.level}>{x.t.name}: {w.msg}</Alert>))}
@@ -81,7 +80,7 @@ export default function Step5Results({ p, missing, goTo }: { p: Project; missing
         <SectionTitle sub="Etüt raporuna eklenecek dosyalar">Rapora aktar</SectionTitle>
         <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
           {[
-            { i: IconDownload, t: 'Excel', d: 'Formüllü hesap tablosu', f: async () => (await import('../export/xlsx')).downloadXlsx(p), m: 'Excel dosyası indirildi.', main: true },
+            { i: IconDownload, t: 'Excel hesap çalışması', d: 'Tüm hesap formüllü, bu etüdün değerleriyle', f: async () => (await import('../export/xlsx')).downloadXlsx(p), m: 'Excel dosyası indirildi.', main: true },
             { i: IconCopy, t: 'Rapor metnini kopyala', d: "Word'e Ctrl+V ile yapıştırın", f: () => copyReport(p), m: "Rapor metni panoya kopyalandı — Word'de Ctrl+V ile yapıştırın.", main: true },
             { i: IconDownload, t: 'Word dosyası', d: 'Rapor metni + tablolar (.docx)', f: async () => (await import('../export/docx')).downloadDocx(p), m: 'Word dosyası indirildi.' },
             { i: IconImage, t: 'Grafikler (PNG)', d: 'Tüm grafikleri indir', f: async () => { await svgToPng('chart-hist', `${safe}_bin_saatleri.png`); for (const { t } of R.towers) await svgToPng(`chart-energy-${t.id}`, `${safe}_${t.name}_enerji.png`); }, m: 'Grafikler indirildi.' },
@@ -132,13 +131,13 @@ export default function Step5Results({ p, missing, goTo }: { p: Project; missing
       <Card><BinHistogram hours={p.climate!.binHours} /></Card>
       <div className="grid xl:grid-cols-2 gap-5">
         <Card>
-          <SectionTitle sub="Parametre %20 değiştiğinde geri ödeme ve NBD">Duyarlılık analizi</SectionTitle>
+          <SectionTitle sub="Parametre %20 değiştiğinde basit geri ödeme süresi">Duyarlılık analizi</SectionTitle>
           <table className="w-full text-sm">
-            <thead className="text-slate-500 text-xs"><tr><th className="text-left py-2">Parametre</th><th className="text-right">Geri ödeme (yıl)<br />−%20 / +%20</th><th className="text-right">NBD (TL)<br />−%20 / +%20</th></tr></thead>
+            <thead className="text-slate-500 text-xs"><tr><th className="text-left py-2">Parametre</th><th className="text-right">Geri ödeme (yıl)<br />−%20 / +%20</th></tr></thead>
             <tbody className="divide-y divide-slate-100">{R.sens.map(s => (
               <tr key={s.param}><td className="py-2.5 font-medium">{sensName[s.param]}</td>
                 <td className="text-right tabular-nums">{fmt(s.low.payback, 2)} / {fmt(s.high.payback, 2)}</td>
-                <td className="text-right tabular-nums">{fmt(s.low.npv)} / {fmt(s.high.npv)}</td></tr>))}
+                </tr>))}
             </tbody>
           </table>
         </Card>
@@ -147,7 +146,7 @@ export default function Step5Results({ p, missing, goTo }: { p: Project; missing
           <p><span className="text-slate-500">Veri kaynağı:</span> {p.climate!.source}</p>
           <ul className="space-y-1.5 text-slate-700">
             {R.towers.map(({ t }) => <li key={t.id}><b>{t.name}:</b> P={fmt(t.pMeasured, 2)} kW, {fmt(t.hours)} h/yıl, Tset={t.tSet} °C, A_tas={t.aDesign} K, LF={t.lf}, x={t.x}, n={t.n}, Nmin=%{fmt(t.nMin * 100)}, η_VFD=%{fmt(t.etaVfd * 100)}, {t.control === 'continuous' ? 'sürekli tam devir' : 'termostatlı aç-kapa'}</li>)}
-            <li><b>Ekonomi:</b> {fmt(p.econ.price, 2)} TL/kWh, iskonto %{fmt(p.econ.discountRate * 100, 1)}, ömür {p.econ.lifeYears} yıl, fiyat artışı %{fmt(p.econ.priceEscalation * 100, 1)}, emisyon {p.econ.emissionFactor} tCO₂/MWh</li>
+            <li><b>Ekonomi:</b> {fmt(p.econ.price, 2)} TL/kWh, emisyon {p.econ.emissionFactor} tCO₂/MWh</li>
             <li><b>Yöntem:</b> 2 °C'lik yaş termometre binleri; uç binler −2 °C ve 26 °C ile temsil edilmiştir.</li>
           </ul>
         </Card>

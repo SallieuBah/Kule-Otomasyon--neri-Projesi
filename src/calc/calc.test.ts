@@ -13,8 +13,7 @@ describe('Tristone referans vakası', () => {
     expect(Math.round(r.savingPct * 100)).toBe(68);
   });
   it('≈ 85.631 TL/yıl, geri ödeme ≈ 0,7 yıl', () => {
-    const f = calcFinance({ savingKwh: r.saving, price: 4.13, investment: 60000, discountRate: 0.1,
-      lifeYears: 10, priceEscalation: 0, emissionFactor: 0.442 });
+    const f = calcFinance({ savingKwh: r.saving, price: 4.13, investment: 60000, emissionFactor: 0.442 });
     expect(Math.abs(f.savingTl - 85631)).toBeLessThan(5);
     expect(f.payback).toBeCloseTo(0.7, 1);
   });
